@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Why Coding is Still Relevant in the Era of A.I.!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1a1008;
+      --paper: #f5f0e8;
+      --cream: #ede7d9;
+      --rust: #b84c1a;
+      --gold: #c9993a;
+      --muted: #6b5f50;
+      --rule: #c8bfad;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+
+    /* Grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* HEADER / MASTHEAD */
+    header {
+      border-bottom: 3px double var(--ink);
+      padding: 2rem 0 0;
+      text-align: center;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .masthead-rule {
+      height: 6px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0, var(--ink) 8px, transparent 8px, transparent 14px);
+      margin-bottom: 1.2rem;
+    }
+
+    .edition-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+
+    .masthead-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 900px;
+      margin: 0 auto 1.4rem;
+      padding: 0 1.5rem;
+      animation: fadeSlideIn 1s ease both;
+    }
+
+    .masthead-title em {
+      font-style: italic;
+      color: var(--rust);
+    }
+
+    .masthead-subtitle {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      padding: 0 1.5rem;
+      animation: fadeSlideIn 1s 0.2s ease both;
+    }
+
+    .header-decorline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 0 2rem;
+      animation: fadeSlideIn 1s 0.4s ease both;
+    }
+
+    .header-decorline span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .header-decorline::before,
+    .header-decorline::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .hero-code {
+      background: var(--ink);
+      color: #e8d9b8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      padding: 1.8rem 2.5rem;
+      text-align: left;
+      max-width: 680px;
+      margin: 0 auto 0;
+      border-radius: 4px 4px 0 0;
+      border-top: 3px solid var(--gold);
+      animation: fadeSlideIn 1s 0.6s ease both;
+      position: relative;
+    }
+
+    .hero-code .comment { color: #7a9e7a; }
+    .hero-code .keyword { color: #d97c4b; }
+    .hero-code .string  { color: #c9af65; }
+    .hero-code .fn      { color: #7ab4d9; }
+    .hero-code .cursor  {
+      display: inline-block;
+      width: 2px; height: 1em;
+      background: #e8d9b8;
+      vertical-align: text-bottom;
+      animation: blink 1.1s step-end infinite;
+    }
+
+    /* MAIN LAYOUT */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 4rem;
+    }
+
+    /* Drop cap */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 5.2rem;
+      font-weight: 900;
+      line-height: 0.8;
+      margin-right: 0.12em;
+      margin-top: 0.08em;
+      color: var(--rust);
+    }
+
+    /* Section headings */
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 3rem 0 1rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 3.5rem; height: 2px;
+      background: var(--rust);
+    }
+
+    h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 400;
+      margin: 2rem 0 0.6rem;
+      color: var(--rust);
+    }
+
+    p {
+      margin-bottom: 1.4rem;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    /* Pull quote */
+    blockquote {
+      border-left: 4px solid var(--rust);
+      margin: 2.5rem 0;
+      padding: 1rem 1.8rem;
+      background: var(--cream);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.55;
+      color: var(--ink);
+      position: relative;
+    }
+
+    blockquote::before {
+      content: '\201C';
+      font-size: 5rem;
+      color: var(--gold);
+      position: absolute;
+      top: -1rem; left: 0.5rem;
+      line-height: 1;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Inline code */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82em;
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+      color: var(--rust);
+    }
+
+    /* Divider ornament */
+    .ornament {
+      text-align: center;
+      margin: 2.5rem 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      letter-spacing: 1.2rem;
+    }
+
+    /* Highlight box */
+    .highlight-box {
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--gold);
+      background: var(--cream);
+      padding: 1.4rem 1.8rem;
+      margin: 2rem 0;
+      font-size: 0.95rem;
+    }
+
+    .highlight-box strong {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--rust);
+    }
+
+    /* Author byline */
+    footer {
+      border-top: 3px double var(--ink);
+      margin-top: 4rem;
+      padding: 2.5rem 0 3rem;
+      text-align: center;
+    }
+
+    .byline-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .byline-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--ink);
+      letter-spacing: 0.03em;
+    }
+
+    .byline-name span { color: var(--rust); }
+
+    .byline-rule {
+      width: 60px;
+      height: 3px;
+      background: var(--rust);
+      margin: 1rem auto 0;
+    }
+
+    /* Animations */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 600px) {
+      .hero-code { padding: 1.2rem 1.2rem; font-size: 0.68rem; }
+      main { padding: 2.5rem 1.2rem 3rem; }
+      .drop-cap::first-letter { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="masthead-rule"></div>
+  <div class="edition-line">Vol. I &nbsp;·&nbsp; Technology &amp; Society &nbsp;·&nbsp; 2025 Edition</div>
+
+  <h1 class="masthead-title">
+    Why Coding is <em>Still</em> Relevant<br/>in the Era of <em>A.I.!</em>
+  </h1>
+
+  <p class="masthead-subtitle">
+    A deep-dive into why human programmers remain the architects of tomorrow — even as machines learn to write code.
+  </p>
+
+  <div class="header-decorline">
+    <span>Opinion &amp; Analysis</span>
+  </div>
+
+  <div class="hero-code">
+<span class="comment">// The question everyone is asking in 2025:</span>
+<span class="keyword">const</span> question = <span class="string">"Will AI replace coders?"</span>;
+
+<span class="keyword">function</span> <span class="fn">truthAboutCoding</span>(era) {
+  <span class="keyword">return</span> era === <span class="string">"AI"</span>
+    ? <span class="string">"More essential than ever."</span>
+    : <span class="string">"Always mattered."</span>;
+}
+
+console.<span class="fn">log</span>(<span class="fn">truthAboutCoding</span>(<span class="string">"AI"</span>)); <span class="comment">// → "More essential than ever."</span><span class="cursor"></span>
+  </div>
+</header>
+
+<main>
+
+  <p class="drop-cap reveal">
+    We live in an era of breathtaking technological disruption. Artificial intelligence tools can now generate working code from a single English sentence, pass university-level programming exams, build entire web applications in seconds, and even debug complex software systems that would take a human developer hours to untangle. Against this backdrop, a seductive question has spread across tech forums, university campuses, and corporate boardrooms alike: <em>Is learning to code still worth it?</em> Has the age of the programmer quietly come to a close?
+  </p>
+
+  <p class="reveal">
+    The short answer is an emphatic <strong>no</strong>. The longer answer — the one that requires nuance, historical awareness, and a clear-eyed view of what AI can and cannot do — is the subject of this essay. Coding is not dying. It is evolving, expanding, and, in many ways, becoming <em>more</em> important than it has ever been. To understand why, we must look at what programming truly is, what AI truly does, and why the two are not in competition but in collaboration.
+  </p>
+
+  <div class="ornament reveal">✦ ✦ ✦</div>
+
+  <h2 class="reveal">The Misconception: Confusing Tools with Thinking</h2>
+
+  <p class="reveal">
+    Every generation of programmers has faced a version of this same panic. When high-level languages like FORTRAN and COBOL emerged in the 1950s, critics warned that "real" programming — writing raw machine code — would become obsolete. When compilers grew sophisticated enough to optimise assembly automatically, some predicted the death of low-level expertise. When visual development environments and drag-and-drop interfaces arrived in the 1990s, pundits forecast the end of hand-written code altogether. And yet, with every wave of abstraction, the number of software developers in the world did not shrink — it <em>exploded</em>.
+  </p>
+
+  <p class="reveal">
+    Each new tool lowered one barrier to entry while simultaneously raising the ceiling of what was possible. More power meant more ambition. More ambition meant more complexity. More complexity meant more need for skilled humans who understood what was happening beneath the surface. The arrival of AI code generation is simply the latest chapter in this long story. It is a new abstraction layer, not a replacement for the thinking that drives it.
+  </p>
+
+  <blockquote class="reveal">
+    AI does not understand your business problem. It does not know your users, your constraints, your legacy systems, or your team's quirks. Only you do — and that knowledge is irreplaceable.
+  </blockquote>
+
+  <h2 class="reveal">What AI Actually Does — and Does Not Do</h2>
+
+  <p class="reveal">
+    To appreciate the limits of AI-generated code, it helps to understand what these systems actually are. Large language models like GitHub Copilot, ChatGPT, and Gemini are, at their core, extraordinarily sophisticated pattern-matching engines. They have been trained on billions of lines of existing code and can produce syntactically correct, functionally plausible outputs based on probabilistic patterns extracted from that training data. They are, in the most literal sense, very good at completing patterns they have seen before.
+  </p>
+
+  <p class="reveal">
+    This is genuinely impressive and genuinely useful. But it is not the same as understanding. An AI model does not <em>reason</em> about your specific problem domain. It cannot intuit that your hospital's patient data system must comply with HIPAA regulations even if you forget to mention it. It does not know that your company's payments infrastructure must never, under any circumstances, allow a double-charge — even if the specification you provide says nothing about edge cases. It cannot weigh the long-term maintainability of one architectural decision against another when neither option is obviously "wrong." These judgements require contextual intelligence, domain knowledge, ethical awareness, and lived experience — all things that human developers bring to the table every single day.
+  </p>
+
+  <div class="highlight-box reveal">
+    <strong>The 80/20 Problem</strong>
+    AI tools are remarkably effective at generating the first 80% of a solution — the boilerplate, the common patterns, the standard implementations. But the final 20% — the edge cases, the security considerations, the performance bottlenecks, the architectural trade-offs — is precisely where software either succeeds or fails in production. That 20% requires a programmer who truly understands what they are building.
+  </div>
+
+  <h2 class="reveal">Coding as a Language of Thought</h2>
+
+  <p class="reveal">
+    There is a deeper reason why coding remains essential that transcends the practical question of job market demand. Programming is not merely a technical skill — it is a <em>way of thinking</em>. Learning to code fundamentally reshapes how a person approaches problems. It cultivates habits of mind: decomposing large, vague challenges into precise, tractable sub-problems; thinking rigorously about edge cases and failure modes; building mental models of complex systems; understanding causality and feedback loops.
+  </p>
+
+  <p class="reveal">
+    These cognitive habits are valuable far beyond the act of writing code itself. A product manager who has coded thinks differently about feature specifications. A data analyst who understands algorithms asks better questions about model outputs. A business executive with programming literacy is far less likely to be misled by inflated technical promises or to underestimate the complexity of a seemingly "simple" software change. In a world increasingly mediated by software systems, programming literacy is rapidly becoming what reading and writing once were: a fundamental form of access to power.
+  </p>
+
+  <h3 class="reveal">The Architect Must Understand the Materials</h3>
+
+  <p class="reveal">
+    Consider an analogy. The invention of computer-aided design (CAD) software dramatically changed architecture and engineering. Drawings that once took weeks to produce manually could be generated in hours. Complex structural simulations that required teams of engineers could be run by a single person with the right software. Yet nobody seriously proposed that architects and structural engineers were no longer necessary. The reason is intuitive: understanding materials, load paths, failure modes, spatial experience, and building regulations requires deep expertise that no software tool can supply on its own. The tool amplifies the expert's capability — it does not replace the expertise itself.
+  </p>
+
+  <p class="reveal">
+    The same principle applies to software development. An AI coding assistant is a supremely powerful tool in the hands of a skilled programmer. In the hands of someone with no programming knowledge, it is a generator of plausible-looking code that may be subtly wrong, insecure, inefficient, or completely inappropriate for the problem at hand. The more powerful the tool, the more important it is that the person wielding it truly understands what they are doing.
+  </p>
+
+  <div class="ornament reveal">✦ ✦ ✦</div>
+
+  <h2 class="reveal">Security, Ethics, and Accountability</h2>
+
+  <p class="reveal">
+    One of the most urgent arguments for continued coding education is the question of security. AI-generated code is not inherently secure. Studies have repeatedly found that code produced by large language models contains common vulnerabilities at rates comparable to — and sometimes higher than — code written by human junior developers. SQL injection flaws, insecure direct object references, improper authentication implementations, and cryptographic misconfigurations have all appeared in AI-generated code submitted to security review.
+  </p>
+
+  <p class="reveal">
+    If the developers who review, integrate, and deploy AI-generated code do not have strong programming knowledge, they cannot catch these vulnerabilities before they reach production. The consequences of that failure can be catastrophic: data breaches affecting millions of users, financial fraud, compromised critical infrastructure, and eroded public trust in digital systems. In a world where AI generates more and more code, the humans who understand that code — who can read it critically, audit it rigorously, and reason about its security properties — become more valuable, not less.
+  </p>
+
+  <p class="reveal">
+    Beyond security, there are profound ethical dimensions to software that only human judgement can navigate. Who does a recommendation algorithm disadvantage? Does a predictive model encode historical biases in its training data? Does an automated system treat users fairly across different demographic groups? These are not questions that can be answered by a tool that generates code — they require developers who understand both the technical implementation and the broader social context in which software operates. Ethical software engineering is, at its core, a deeply human endeavour.
+  </p>
+
+  <h2 class="reveal">The Expanding Frontier of What Needs Building</h2>
+
+  <p class="reveal">
+    Perhaps the most compelling argument for coding's continued relevance is the sheer scale of what still needs to be built. The digital transformation of healthcare, education, agriculture, climate science, urban planning, and dozens of other sectors has barely begun. Billions of people in the developing world are still gaining access to digital infrastructure for the first time. The Internet of Things is generating new programming challenges at every scale, from microcontrollers in agricultural sensors to distributed computing systems managing smart city infrastructure.
+  </p>
+
+  <p class="reveal">
+    AI does not reduce the demand for software — it increases it. Every AI system must be built, trained, deployed, monitored, updated, and integrated with existing systems. The models themselves are extraordinarily complex pieces of software engineering. The APIs that expose AI capabilities to applications must be designed thoughtfully. The data pipelines that feed AI models must be constructed carefully. The infrastructure on which AI runs must be scaled, secured, and maintained. Building all of this requires programmers — many of them, working at the highest levels of technical sophistication.
+  </p>
+
+  <blockquote class="reveal">
+    The programmers who will thrive are not those who compete with AI on mechanical code generation. They are those who use AI as a force-multiplier while bringing the human judgement, creativity, and contextual understanding that no model can replicate.
+  </blockquote>
+
+  <h2 class="reveal">Learning to Code in the Age of AI: A New Opportunity</h2>
+
+  <p class="reveal">
+    For aspiring developers, the age of AI is not a threat — it is arguably the best time in history to learn programming. AI coding assistants dramatically accelerate the learning process. Concepts that once required hours of frustrated debugging can now be explained in seconds. Boilerplate code that once consumed large portions of a beginner's time can be generated automatically, allowing learners to focus their attention on the more conceptually rich aspects of programming: system design, algorithmic thinking, problem decomposition, and debugging strategy.
+  </p>
+
+  <p class="reveal">
+    The key is to use AI as a tutor and collaborator, not as a crutch. The learner who asks an AI tool to explain <em>why</em> a particular solution works — not just to generate the solution — accelerates their understanding in ways that purely manual coding might not achieve. The learner who critically reviews AI-generated code, spots its weaknesses, and rewrites it to be more robust is developing precisely the skills that will be most valuable in the years ahead.
+  </p>
+
+  <div class="highlight-box reveal">
+    <strong>What to Learn in 2025 and Beyond</strong>
+    Focus on fundamentals that AI cannot replicate: system design principles, data structures and algorithms, security best practices, cloud architecture, and domain-specific knowledge in fields like machine learning engineering, distributed systems, and embedded programming. These are the areas where human expertise remains indispensable.
+  </div>
+
+  <h2 class="reveal">Conclusion: The Coder is the Conductor</h2>
+
+  <p class="reveal">
+    The orchestra did not become obsolete when recording technology was invented. Musicians did not disappear when synthesisers could replicate the sound of any instrument. The art form evolved, the tools changed, and the role of the human musician shifted — but human musicianship became, if anything, more valued, more nuanced, and more clearly irreplaceable. The relationship between music and technology deepened rather than dissolved.
+  </p>
+
+  <p class="reveal">
+    The same transformation is unfolding in software. The coder of tomorrow is not someone who laboriously types every semicolon and bracket by hand, any more than today's architect draws every brick individually. The coder of tomorrow is a conductor: someone who understands the full orchestra of tools available, who can direct AI assistants with precision and scepticism, who brings domain expertise and ethical awareness that no model possesses, and who takes ultimate accountability for the systems they create.
+  </p>
+
+  <p class="reveal">
+    That role — thoughtful, skilled, contextually intelligent, and accountable — is not going away. If anything, as AI-generated code becomes ubiquitous and the stakes of software failure rise ever higher, the need for humans who truly understand what they are building has never been greater. Coding is not merely still relevant in the age of AI. In many ways, it has never mattered more.
+  </p>
+
+  <div class="ornament reveal">✦ ✦ ✦</div>
+
+</main>
+
+<footer>
+  <div class="byline-label">Written By</div>
+  <div class="byline-name"><span>Eshant</span> Chaurasiya</div>
+  <div class="byline-rule"></div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
